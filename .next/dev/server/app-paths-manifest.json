@@ -1,0 +1,7 @@
+{
+  "/about/route": "app/about/route.js",
+  "/blog/route": "app/blog/route.js",
+  "/education/route": "app/education/route.js",
+  "/route": "app/route.js",
+  "/work/route": "app/work/route.js"
+}

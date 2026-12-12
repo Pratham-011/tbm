@@ -1,0 +1,30 @@
+{
+  "base_url": "unknown",
+  "pages": [
+    {
+      "route": "about",
+      "slug": "about",
+      "filename": "about.html"
+    },
+    {
+      "route": "blog",
+      "slug": "blog",
+      "filename": "blog.html"
+    },
+    {
+      "route": "education",
+      "slug": "education",
+      "filename": "education.html"
+    },
+    {
+      "route": "",
+      "slug": "index",
+      "filename": "index.html"
+    },
+    {
+      "route": "work",
+      "slug": "work",
+      "filename": "work.html"
+    }
+  ]
+}
