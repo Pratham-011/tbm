@@ -109,3 +109,75 @@
   background: rgba(10,10,10,.55); backdrop-filter: blur(4px); pointer-events: none; }
 .is-playing .pp-pause { display: flex; }
 .pp-pause::before, .pp-pause::after { content: ""; width: .28rem; height: 1.15rem; background: var(--sand); border-radius: 2px; }
+
+/* ============================================================================
+   About — culture, mission, principles, team. Prefixed ab- .
+   ========================================================================== */
+
+/* hero statement: long sentence, so a calmer size than the default sub-page h1 */
+.pg .ab-h1 { font-size: clamp(2.3rem, 5.8vw, 5.4rem); max-width: 19ch; line-height: 1; }
+
+/* culture */
+.ab-culture { align-items: start; }
+
+/* mission: lead-in + three big stacked lines */
+.ab-mission { background: var(--bg2); border-block: 1px solid var(--line); }
+.ab-mis-lead { font-size: clamp(1.5rem, 3.4vw, 2.8rem); color: var(--sand); max-width: 22ch; }
+.ab-mis-list { list-style: none; margin: clamp(2rem, 4vw, 3rem) 0 0; padding: 0; border-top: 1px solid var(--line); }
+.ab-mis-list li { display: flex; align-items: baseline; gap: clamp(1rem, 3vw, 2.6rem);
+  padding: clamp(1rem, 2.2vw, 1.6rem) 0; border-bottom: 1px solid var(--line);
+  font: 800 clamp(1.9rem, 6.2vw, 5.6rem)/1 var(--fd); text-transform: uppercase; letter-spacing: -.03em;
+  transition: color .3s, padding-left .45s cubic-bezier(.2,.8,.2,1); }
+.ab-mis-list li > span:last-child { min-width: 0; overflow-wrap: break-word; }
+.ab-mis-list .n { flex: none; min-width: 2.6em; font: 700 clamp(.75rem, 1.1vw, .95rem)/1 var(--fd); letter-spacing: .14em; color: var(--orange); }
+.ab-mis-list s { text-decoration: none; color: var(--sand); transition: color .3s; }
+.ab-mis-list li:hover { color: var(--orange); padding-left: .8rem; }
+.ab-mis-list li:hover s { color: var(--orange); }
+
+/* principles: numbered rows, "X over Y" + one-line explanation */
+.ab-pr { list-style: none; margin: clamp(2.4rem, 5vw, 3.6rem) 0 0; padding: 0; }
+.ab-pr li { position: relative; display: grid; grid-template-columns: 4rem minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: .6rem clamp(1.4rem, 4vw, 3.5rem); align-items: baseline;
+  padding: clamp(1.3rem, 2.6vw, 2rem) 0; border-top: 1px solid var(--line); }
+.ab-pr li:last-child { border-bottom: 1px solid var(--line); }
+.ab-pr li::before { content: ""; position: absolute; left: 0; top: -1px; height: 2px; width: 0; background: var(--orange);
+  transition: width .55s cubic-bezier(.2,.8,.2,1); }
+.ab-pr li:hover::before { width: 100%; }
+.ab-pr .n { font: 700 .85rem/1 var(--fd); letter-spacing: .14em; color: var(--orange); }
+.ab-pr h3 { font-size: clamp(1.45rem, 3vw, 2.6rem); transition: color .25s; }
+.ab-pr h3 i { font-style: normal; font-weight: 300; text-transform: lowercase; letter-spacing: 0; color: var(--mut); }
+.ab-pr li:hover h3 { color: var(--orange); }
+.ab-pr p { color: var(--mut); font-size: clamp(1rem, 1.4vw, 1.2rem); line-height: 1.55; }
+@media (max-width: 760px) {
+  .ab-pr li { grid-template-columns: 2.6rem minmax(0, 1fr); }
+  .ab-pr p { grid-column: 2; }
+}
+
+/* team: portrait grid, photo then name + role */
+.ab-team { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1.8rem, 3vw, 2.8rem) clamp(1rem, 2vw, 1.6rem); }
+@media (max-width: 1024px) { .ab-team { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .ab-team { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem .8rem; } }
+.ab-mem figure { position: relative; margin: 0; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 14px;
+  background: #1b1917; border: 1px solid var(--line); }
+.ab-mem img { width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform .8s cubic-bezier(.2,.8,.2,1), filter .6s; }
+.ab-mem figure::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--orange);
+  transform: scaleX(0); transform-origin: left; transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+.ab-mem .idx { position: absolute; top: .85rem; left: .95rem; z-index: 2; font: 700 .72rem/1 var(--fd);
+  letter-spacing: .14em; color: var(--sand); text-shadow: 0 1px 6px rgba(0,0,0,.6); }
+.ab-who { padding-top: 1rem; }
+.ab-who h3 { font-size: clamp(1rem, 1.5vw, 1.25rem); letter-spacing: -.01em; transition: color .25s; }
+.ab-who p { margin-top: .4rem; font: 500 .76rem/1.35 var(--fd); letter-spacing: .12em; text-transform: uppercase; color: var(--mut); }
+/* mouse users: monochrome until hovered, then colour + slow zoom */
+@media (hover: hover) {
+  .ab-mem img { filter: grayscale(1) contrast(1.04); }
+  .ab-mem:hover img { filter: none; transform: scale(1.045); }
+  .ab-mem:hover figure::after { transform: scaleX(1); }
+  .ab-mem:hover .ab-who h3 { color: var(--orange); }
+}
+/* stagger the reveal across each row */
+html.js .ab-team .rv:nth-child(4n+2) { transition-delay: .07s; }
+html.js .ab-team .rv:nth-child(4n+3) { transition-delay: .14s; }
+html.js .ab-team .rv:nth-child(4n+4) { transition-delay: .21s; }
+.rm .ab-mem img, .rm .ab-mis-list li { transition: none; }
