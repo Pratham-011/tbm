@@ -181,3 +181,11 @@ html.js .ab-team .rv:nth-child(4n+2) { transition-delay: .07s; }
 html.js .ab-team .rv:nth-child(4n+3) { transition-delay: .14s; }
 html.js .ab-team .rv:nth-child(4n+4) { transition-delay: .21s; }
 .rm .ab-mem img, .rm .ab-mis-list li { transition: none; }
+
+/* team groups: Senior Team (3 across, larger) + Team */
+.ab-group { display: flex; align-items: center; gap: 1rem; margin: 0 0 1.6rem;
+  font: 700 .9rem/1 var(--fd); letter-spacing: .16em; color: var(--sand); }
+.ab-group::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.ab-team + .ab-group { margin-top: clamp(3rem, 6vw, 4.5rem); }
+.ab-team--senior { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 640px) { .ab-team--senior { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
