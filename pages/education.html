@@ -397,7 +397,7 @@ main p.bt[data-lit] { font: 600 clamp(1rem, 1.7vw, 1.55rem)/1.5 var(--f); letter
   $$('[data-sp]').forEach(function (h) { var t = h.textContent.trim(); h.setAttribute('aria-label', t); split(h, t.split(/\s+/), (h.dataset.hl || '').split(',')); io.observe(h); });
   // tape tracks
   // client names that have a black logo in /assets/clients: [file, width @140px tall, size factor]
-  var LOGO = { 'Rishihood': ['rishihood', 381, 1.05], 'Frameboxx': ['frameboxx', 696, .82], 'NIF Global': ['nifglobal', 642, .8] };
+  var LOGO = { 'Holywrit': ['holywrit', 544, 1.05], 'Rishihood':['rishihood', 381, 1.05], 'Frameboxx': ['frameboxx', 696, .82], 'NIF Global': ['nifglobal', 642, .8] };
   var tracks = $$('.trk').map(function (t) { var o = { el: t, items: t.dataset.i.split('|'), dir: +t.dataset.dir, sp: +t.dataset.sp, x: 0, half: 0, k: 1, tk: 1 }; var tp = t.parentElement; tp.addEventListener('pointerenter', function () { o.tk = .1; }); tp.addEventListener('pointerleave', function () { o.tk = 1; }); return o; });
   function build() {
     tracks.forEach(function (o) {
