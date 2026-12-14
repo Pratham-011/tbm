@@ -72,6 +72,7 @@ html.cur-on .fx, html.cur-on .fp { opacity: 1; }
 .tape.dk::before, .tape.dk::after { background: rgba(207,201,163,.2); }
 .trk { display: flex; width: max-content; align-items: center; padding-block: clamp(.75rem, 1.5vw, 1.2rem); will-change: transform; }
 .trk > span { display: inline-flex; align-items: center; white-space: nowrap; padding-inline: clamp(1.4rem, 3.2vw, 3.2rem); font: 800 clamp(1.3rem, 2.8vw, 2.4rem) var(--fd); text-transform: uppercase; letter-spacing: .02em; }
+.trk > span.lg img { display: block; height: calc(clamp(30px, 3.6vw, 52px) * var(--s, 1)); width: auto; max-width: none; user-select: none; -webkit-user-drag: none; }
 .trk > span.i { font-weight: 600; } .trk > span.w { font-weight: 500; letter-spacing: .1em; }
 .trk .dot { width: .42em; height: .42em; background: var(--ink); margin-left: clamp(1.4rem, 3.2vw, 3.2rem); flex: none; transform: rotate(45deg); } .tape.dk .dot { background: var(--orange); }
 @media (max-width: 700px) { .tape { left: -30%; width: 160%; } }
@@ -329,7 +330,7 @@ main p.bt[data-lit] { font: 600 clamp(1rem, 1.7vw, 1.55rem)/1.5 var(--f); letter
   <section class="clients" id="clients">
     <div class="wrap"><div class="sec-h"><h2 class="sp" data-sp data-hl="worked">Clients we have worked with</h2></div></div>
     <div class="dv x" aria-label="Holywrit, Rishihood, Frameboxx, NIF Global">
-      <div class="tape dk" data-par-skew data-cur="Slow" style="--r:-6deg"><div class="trk" data-dir="-1" data-sp="75" data-i="Holywrit|Rishihood|Frameboxx|NIF Global"></div></div>
+      <div class="tape or" data-par-skew data-cur="Slow" style="--r:-6deg"><div class="trk" data-dir="-1" data-sp="75" data-i="Holywrit|Rishihood|Frameboxx|NIF Global"></div></div>
       <div class="tape sd" data-par-skew data-cur="Slow" style="--r:5deg"><div class="trk" data-dir="1" data-sp="60" data-i="Holywrit|Rishihood|Frameboxx|NIF Global"></div></div>
     </div>
   </section>
@@ -395,10 +396,12 @@ main p.bt[data-lit] { font: 600 clamp(1rem, 1.7vw, 1.55rem)/1.5 var(--f); letter
   if ($('#h1')) split($('#h1'), ['Admissions', 'Growth']);
   $$('[data-sp]').forEach(function (h) { var t = h.textContent.trim(); h.setAttribute('aria-label', t); split(h, t.split(/\s+/), (h.dataset.hl || '').split(',')); io.observe(h); });
   // tape tracks
+  // client names that have a black logo in /assets/clients: [file, width @140px tall, size factor]
+  var LOGO = { 'Rishihood': ['rishihood', 381, 1.05], 'Frameboxx': ['frameboxx', 696, .82], 'NIF Global': ['nifglobal', 642, .8] };
   var tracks = $$('.trk').map(function (t) { var o = { el: t, items: t.dataset.i.split('|'), dir: +t.dataset.dir, sp: +t.dataset.sp, x: 0, half: 0, k: 1, tk: 1 }; var tp = t.parentElement; tp.addEventListener('pointerenter', function () { o.tk = .1; }); tp.addEventListener('pointerleave', function () { o.tk = 1; }); return o; });
   function build() {
     tracks.forEach(function (o) {
-      var chunk = o.items.map(function (s, i) { return '<span class="' + ['', 'i', '', 'w'][i % 4] + '">' + s + '<i class="dot"></i></span>'; }).join('');
+      var chunk = o.items.map(function (s, i) { var L = LOGO[s]; return L ? '<span class="lg"><img src="/assets/clients/' + L[0] + '.webp" alt="' + s + '" width="' + L[1] + '" height="140" style="--s:' + L[2] + '" draggable="false" decoding="async"><i class="dot"></i></span>' : '<span class="' + ['', 'i', '', 'w'][i % 4] + '">' + s + '<i class="dot"></i></span>'; }).join('');
       o.el.innerHTML = chunk; var w = o.el.scrollWidth || 600, n = Math.max(1, Math.ceil(innerWidth * 1.9 / w));
       var h = ''; for (var q = 0; q < n * 2; q++) h += chunk; o.el.innerHTML = h; o.half = o.el.scrollWidth / 2; o.x = o.dir < 0 ? 0 : -o.half;
     });

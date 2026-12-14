@@ -761,10 +761,17 @@ footer { padding-block: 2.6rem; }
   });
 
   // tape tracks
-  var tapeBrands = { '-1': ['StockGro', 'My11Circle', '1Win', 'HolyWrit'], '1': ['Vicks', 'Mangalam', 'Dot &amp; Key', 'Single ID'] };
-  function fill(trk, names) {
+  // client strip: black logos from /assets/clients (name, file width @140px tall, size factor); 0 width = text until a logo exists
+  var BRAND = { stockgro: ['StockGro', 470, 1.25], my11circle: ['My11Circle', 729, 1], '1win': ['1Win', 368, 1.1], holywrit: ['HolyWrit', 0, 0],
+    vicks: ['Vicks', 142, 1.6], mangalam: ['Mangalam', 426, 1.3], dotkey: ['Dot &amp; Key', 597, .98], singleid: ['Single ID', 688, 1] };
+  var tapeBrands = { '-1': ['stockgro', 'my11circle', '1win', 'holywrit'], '1': ['vicks', 'mangalam', 'dotkey', 'singleid'] };
+  function fill(trk, keys) {
     var html = '';
-    for (var r = 0; r < 4; r++) names.forEach(function (n) { html += '<span class="u">' + n + '<i class="dot"></i></span>'; });
+    for (var r = 0; r < 4; r++) keys.forEach(function (k) {
+      var b = BRAND[k];
+      html += b[1] ? '<span class="lg"><img src="/assets/clients/' + k + '.webp" alt="' + (r ? '' : b[0]) + '" width="' + b[1] + '" height="140" style="--s:' + b[2] + '" draggable="false" decoding="async"><i class="dot"></i></span>'
+        : '<span class="u">' + b[0] + '<i class="dot"></i></span>';
+    });
     trk.innerHTML = html;
   }
   var tracks = $$('.trk').map(function (t) {
