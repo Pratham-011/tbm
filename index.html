@@ -1,4 +1,7 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head><body>
 <title>True Bridge Media</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -346,7 +349,8 @@ html.cur-on .fx, html.cur-on .fp { opacity: 1; }
 main > section.stats, main > section#education, main > section.testi, main > section#career { padding-block: var(--sec); }
 main > section.stats { padding-block: calc(var(--sec) * .75); }
 main > section.contact { padding-top: var(--sec); padding-bottom: 0; }
-main > section.nf { padding-top: 0; padding-bottom: calc(var(--sec) * 1.4); }
+main > section.nf { padding-top: 0; padding-bottom: clamp(2.5rem, 5vw, 4.5rem); }
+main > section.nf + section#career { padding-top: clamp(3rem, 6vw, 5.5rem); }
 .nf .pad { padding-top: clamp(15rem, 30vw, 25rem); }
 .nf .close { margin-bottom: 0; }
 .contact .tapes { margin-top: var(--sec); }
@@ -556,12 +560,12 @@ footer { padding-block: 2.6rem; }
     <a class="lg" href="#top" aria-label="True Bridge Media, home"><svg viewBox="0 0 1203 540" aria-hidden="true"><use href="#g-t" fill="#cfc9a3"/><use href="#g-b" fill="#f45922"/><use href="#g-m" fill="#cfc9a3"/></svg></a>
     <a class="l" href="/blog">Blog</a><a class="l" href="/education">Education</a>
   </nav>
-  <a class="btn cta" href="#contact">Contact us</a>
+  <a class="btn cta" href="/contact">Contact us</a>
   <button class="mbtn" id="mbtn" type="button" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
 </header>
 <div class="sheet" id="sheet">
-  <a class="l on" href="#top" aria-current="page">Home</a><a class="l" href="/about">About</a><a class="l" href="/work">Work</a><a class="l" href="/blog">Blog</a><a class="l" href="/education">Education</a><a class="l" href="#contact">Contact Us</a>
-  <a class="btn" href="#contact">Contact us now</a>
+  <a class="l on" href="#top" aria-current="page">Home</a><a class="l" href="/about">About</a><a class="l" href="/work">Work</a><a class="l" href="/blog">Blog</a><a class="l" href="/education">Education</a><a class="l" href="/contact">Contact Us</a>
+  <a class="btn" href="/contact">Contact us now</a>
 </div>
 
 <main id="top">
@@ -689,7 +693,7 @@ footer { padding-block: 2.6rem; }
       <div class="tape a" data-cur="Slow"><div class="trk" data-dir="-1" data-sp="70" data-t="WE'RE NOT FOR EVERYONE"></div></div>
       <div class="tape b"><div class="trk" data-dir="1" data-sp="70" data-t="CLIENTS WE DON'T WORK WITH"></div></div>
     </div>
-    <div class="wrap"><div class="pad" style="padding-bottom:clamp(4rem,9vw,8rem)">
+    <div class="wrap"><div class="pad">
       <h2 class="h2" data-hl="everyone">WE'RE NOT FOR EVERYONE.</h2>
       <h3>Clients We <span class="hl">Don't</span> Work With.</h3>
       <p class="lead bt" data-lit>We believe extraordinary work requires more than a great agency. It requires the right partnership.</p>
@@ -700,7 +704,7 @@ footer { padding-block: 2.6rem; }
         <li><span>Brands looking for the cheapest marketing agency</span></li>
         <li><span>Brands who don't respect payment terms and timelines</span></li>
       </ul>
-      <div class="close"><p class="bt" data-lit>We partner with ambitious businesses that value strategic thinking, creative excellence and a shared commitment to meaningful growth.</p><a class="btn" href="#" data-todo="notfor">Discover Who We're Not For ↗</a></div>
+      <div class="close"><p class="bt" data-lit>We partner with ambitious businesses that value strategic thinking, creative excellence and a shared commitment to meaningful growth.</p></div>
     </div></div>
   </section>
 
@@ -712,7 +716,7 @@ footer { padding-block: 2.6rem; }
     <div class="ghost" data-drift="500" style="top:30%" aria-hidden="true">Conversation</div>
     <div class="wrap">
       <h2 class="h2" data-hl="partnerships,conversation">Great Partnerships Start With a Conversation.</h2>
-      <div class="crow"><button class="btn" type="button" id="copy">Contact us now</button><code id="mail">hello@truebridgemedia.com</code></div>
+      <div class="crow"><a class="btn" href="/contact" data-cur="Say hello">Contact us now</a><code id="mail">hello@truebridgemedia.com</code></div>
       <p id="cs" role="status"></p>
       <a class="ig" href="https://www.instagram.com/truebridge.media/" target="_blank" rel="noopener">Instagram: truebridge.media ↗</a>
     </div>
@@ -734,13 +738,13 @@ footer { padding-block: 2.6rem; }
 <footer>
   <div class="wrap">
     <nav aria-label="Footer">
-      <a href="#top">Home</a><a href="/about">About</a><a href="/work">Work</a><a href="/blog">Blog</a><a href="/education">Education</a><a href="mailto:hello@truebridgemedia.com">Contact</a>
+      <a href="#top">Home</a><a href="/about">About</a><a href="/work">Work</a><a href="/blog">Blog</a><a href="/education">Education</a><a href="/contact">Contact</a>
     </nav>
     <div class="soc">
       <a href="https://www.instagram.com/truebridge.media" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85 0 3.2-.01 3.58-.07 4.85-.15 3.25-1.69 4.77-4.92 4.92-1.27.06-1.65.07-4.85.07-3.2 0-3.58-.01-4.85-.07-3.25-.15-4.77-1.69-4.92-4.92-.06-1.27-.07-1.65-.07-4.85 0-3.2.01-3.58.07-4.85.15-3.25 1.69-4.77 4.92-4.92 1.27-.06 1.65-.07 4.85-.07zM12 0C8.74 0 8.33.01 7.05.07c-4.35.2-6.74 2.39-6.94 6.94C.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.35 2.39 6.74 6.94 6.94 1.28.06 1.69.07 4.95.07s3.67-.01 4.95-.07c4.35-.2 6.74-2.39 6.94-6.94.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.2-4.35-2.39-6.74-6.94-6.94C15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.41-11.7a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg></a>
       <a href="https://www.linkedin.com/in/meet-dasani-58a369167" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05a3.75 3.75 0 0 1 3.37-1.85c3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77A1.77 1.77 0 0 0 0 1.77v20.46A1.77 1.77 0 0 0 1.77 24h20.45A1.77 1.77 0 0 0 24 22.23V1.77A1.77 1.77 0 0 0 22.22 0z"/></svg></a>
     </div>
-    <span>© 2025 True Bridge Media · All rights reserved</span>
+    <span>© 2026 True Bridge Media · All rights reserved</span>
   </div>
 </footer>
 
@@ -866,7 +870,7 @@ footer { padding-block: 2.6rem; }
   }
 
   // copy
-  $('#copy').addEventListener('click', function () {
+  $('#mail').addEventListener('click', function () {
     var a = $('#mail').textContent, st = $('#cs');
     var ok = function () { st.textContent = 'Email address copied.'; };
     var fail = function () { var r = document.createRange(); r.selectNodeContents($('#mail')); var s = getSelection(); s.removeAllRanges(); s.addRange(r); st.textContent = 'Select and copy the address above.'; };

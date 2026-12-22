@@ -16,7 +16,7 @@ cpSync(join(root, "public"), out, { recursive: true });
 copyFileSync(join(root, "pages/index.html"), join(out, "index.html"));
 
 // Each sub-page as both /name/index.html and /name.html, so /name, /name/ and /name.html all work.
-for (const page of ["about", "work", "education", "blog"]) {
+for (const page of ["about", "work", "education", "blog", "contact"]) {
   const src = join(root, "pages", `${page}.html`);
   mkdirSync(join(out, page), { recursive: true });
   copyFileSync(src, join(out, page, "index.html"));
