@@ -236,6 +236,15 @@ main p.bt[data-lit] { font: 600 clamp(1rem, 1.7vw, 1.55rem)/1.5 var(--f); letter
 .fx i, .fp { filter: drop-shadow(0 0 1px rgba(10,10,10,.9)) drop-shadow(0 0 1px rgba(10,10,10,.6)); }
 .vh { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .hero .reel-wrap { margin-top: 0; }
+/* case study video lightbox */
+.vbox { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: clamp(1rem, 4vw, 3rem); background: rgba(10,10,10,.86); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); opacity: 0; visibility: hidden; transition: opacity .25s, visibility .25s; }
+.vbox.open { opacity: 1; visibility: visible; }
+.vbox .vfr { position: relative; height: min(86svh, 820px); aspect-ratio: 9 / 16; max-width: 100%; border-radius: 18px; overflow: hidden; background: #000; box-shadow: 0 30px 80px -20px rgba(0,0,0,.7); transform: scale(.96); transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+.vbox.open .vfr { transform: none; }
+.vbox video { display: block; width: 100%; height: 100%; object-fit: contain; background: #000; }
+.vbox .vx { position: absolute; top: clamp(.8rem, 2vw, 1.4rem); right: clamp(.8rem, 2vw, 1.4rem); width: 46px; height: 46px; border-radius: 50%; border: 0; background: var(--orange); color: var(--ink); font: 700 1.6rem/1 var(--f); cursor: pointer; display: grid; place-items: center; }
+.vbox .vx:hover { background: var(--paper); }
+@media (max-width: 600px) { .vbox { padding: .6rem; } .vbox .vfr { height: auto; width: 100%; max-height: 92svh; } }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -293,7 +302,7 @@ main p.bt[data-lit] { font: 600 clamp(1rem, 1.7vw, 1.55rem)/1.5 var(--f); letter
         <div class="pic" data-tilt>
           <img class="scene" src="/assets/holywrit-gate.webp" alt="Holy Writ High School & Junior College campus" loading="lazy"/>
           <span class="pcap">Taare Zameen Par faces</span>
-          <button class="play" type="button" data-cur="Play" aria-label="Play: Tisca and Darsheel podcast video (placeholder)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18l16-9Z"/></svg></button>
+          <button class="play" type="button" data-cur="Play" aria-label="Play video: Tisca Chopra and Darsheel Safary for Holy Writ" aria-haspopup="dialog" data-video="/assets/holywrit-tisca-darsheel.mp4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18l16-9Z"/></svg></button>
           <div class="tick"><div class="trk" data-dir="-1" data-sp="45" data-i="Tisca and Darsheel podcast|Celebrity-led campaign|Full capacity"></div></div>
         </div>
         <div class="kpis" data-cu><div class="kpi"><strong data-to="300">300</strong><span>Admissions</span></div><div class="kpi"><strong data-to="6">6</strong><span>Months</span></div><div class="kpi"><strong>Full</strong><span>Capacity, first time</span></div></div>
@@ -362,6 +371,10 @@ main p.bt[data-lit] { font: 600 clamp(1rem, 1.7vw, 1.55rem)/1.5 var(--f); letter
   </div>
 </footer>
 
+<div class="vbox" id="vbox" role="dialog" aria-modal="true" aria-label="Holy Writ campaign video" aria-hidden="true">
+  <button class="vx" type="button" id="vx" aria-label="Close video">×</button>
+  <div class="vfr"><video id="vv" controls playsinline preload="none" poster="/assets/holywrit-gate.webp"></video></div>
+</div>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt" aria-hidden="true">
   <div class="sheet" id="sheet">
     <button class="x" type="button" id="mx" aria-label="Close">×</button>
@@ -540,6 +553,26 @@ main p.bt[data-lit] { font: 600 clamp(1rem, 1.7vw, 1.55rem)/1.5 var(--f); letter
     var t = $('#sum').textContent, st = $('#cps'), sel = function () { var r = document.createRange(); r.selectNodeContents($('#sum')); var s = getSelection(); s.removeAllRanges(); s.addRange(r); st.textContent = 'Press copy on your keyboard to copy the selected details.'; };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function () { st.textContent = 'Copied.'; }, sel); else sel();
   });
+
+  // case study video: opens in a lightbox, loads only when played
+  (function () {
+    var box = $('#vbox'), vid = $('#vv'), lastV = null;
+    function openV(src) {
+      lastV = document.activeElement;
+      if (vid.getAttribute('src') !== src) vid.setAttribute('src', src);
+      box.classList.add('open'); box.setAttribute('aria-hidden', 'false'); document.documentElement.style.overflow = 'hidden';
+      var p = vid.play(); if (p && p.catch) p.catch(function () {});
+      setTimeout(function () { $('#vx').focus(); }, 60);
+    }
+    function closeV() {
+      vid.pause(); box.classList.remove('open'); box.setAttribute('aria-hidden', 'true'); document.documentElement.style.overflow = '';
+      if (lastV) lastV.focus();
+    }
+    $$('[data-video]').forEach(function (b) { b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); openV(b.dataset.video); }); });
+    $('#vx').addEventListener('click', closeV);
+    box.addEventListener('click', function (e) { if (e.target === box) closeV(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box.classList.contains('open')) closeV(); });
+  })();
 
 })();
 </script>
